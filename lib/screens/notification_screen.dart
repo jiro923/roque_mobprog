@@ -25,7 +25,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             ),
             const Divider(),
             NotificationWidget(
-              name: 'Gina Cole',
+              name: 'Gina Bongga',
               post: 'Reacted Angry to your post',
               description: 'Just now',
             ),

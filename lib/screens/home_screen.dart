@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:surname_mobprog/constants.dart';
 import 'package:surname_mobprog/screens/newsfeed_screen.dart';
 import 'package:surname_mobprog/screens/notification_screen.dart';
+import 'package:surname_mobprog/screens/profile_screen.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,20 +21,28 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  backgroundColor: Colors.white,
-  surfaceTintColor: Colors.transparent,
-  elevation: 2,
-  title: CustomText(
-    text: _selectedIndex == 0 ? 'facebook' : 'Notifications',
-    fontSize: 25.sp,
-    color: _selectedIndex == 0 ? fbPrimary : Colors.black,
-    fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Roboto',
-    fontWeight: FontWeight.bold,
-  ),
-),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        elevation: 2,
+        title: CustomText(
+          text: _selectedIndex == 0
+              ? 'facebook'
+              : _selectedIndex == 1
+                  ? 'Notifications'
+                  : 'Profile',
+          fontSize: 25.sp,
+          color: _selectedIndex == 0 ? fbPrimary : Colors.black,
+          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Roboto',
+          fontWeight: FontWeight.bold,
+        ),
+      ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -74,6 +83,19 @@ class _HomeScreenState extends State<HomeScreen> {
               color: fbPrimary,
             ),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.person,
+              size: ScreenUtil().setSp(24),
+              color: Colors.grey,
+            ),
+            activeIcon: Icon(
+              Icons.person,
+              size: ScreenUtil().setSp(24),
+              color: fbPrimary,
+            ),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,
