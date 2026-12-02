@@ -214,20 +214,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: EdgeInsets.zero,
       children: [
         ProfileWidget(
-          name: 'Works',
-          post: 'King of Latveria',
-          description: 'Ruler of the nation of Latveria', avatarImage: '',
+          name: 'Mcdonalds',
+          post: 'CEO of Mcdonalds',
+          description: 'Parapapap', avatarImage: '',
         ),
         ProfileWidget(
-          name: 'Hobbies',
-          post: 'Inventing and Experimenting',
-          description: 'Passionate about scientific research and innovation',
+          name: 'Talent',
+          post: 'Sleeping while eyes are open',
+          description: 'I can sleep forever',
           avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
           ),
         ProfileWidget(
           name: 'Hobbies',
-          post: 'Inventing and Experimenting',
-          description: 'Passionate about scientific research and innovation',
+          post: 'Singing and Making music',
+          description: 'I love to sing and make music',
           avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
         ),
       ],
