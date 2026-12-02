@@ -32,7 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       image: const DecorationImage(
-                        image: AssetImage('assets/images/header.jpeg'),
+                        image: AssetImage('assets/images/header.jpg'),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -45,7 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         CircleAvatar(
                           radius: ScreenUtil().setWidth(50),
-                          backgroundImage: const AssetImage('assets/images/roque.jpeg'),
+                          backgroundImage: const AssetImage('assets/images/header.jpg'),
                         ),
                         Positioned(
                           bottom: 0,
@@ -122,14 +122,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         CustomButton(
                           buttonName: "Follow",
-                          onPressed: () {
-                          },
+                          onPressed: () {},
                         ),
                         SizedBox(width: ScreenUtil().setWidth(10)),
                         CustomButton(
                           buttonName: "Message",
-                          onPressed: () {
-                          },
+                          onPressed: () {},
                           buttonType: 'outlined',
                         ),
                       ],
@@ -186,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'Ako lang ba may bagong new wheels',
           date: 'Today at 10:30 AM',
           profileImage: 'assets/images/roque.jpeg',
-          postImage: 'assets/images/motor.jpg', // verify exact parameter name in newsfeed_card.dart
+          postImage: 'assets/images/motor.jpg',
           numOfLikes: 67,
         ),
         NewsfeedCard(
@@ -218,19 +216,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'CEO of McDonalds',
           description: 'Parapapap',
           avatarImage: 'assets/images/roque.jpeg',
-          ),
-          ProfileWidget(
-            name: 'Talent',
-            post: 'Sleeping while eyes are open',
-            description: 'I can sleep forever',
-            avatarImage: 'assets/images/roque.jpeg',
-            ),
-            ProfileWidget(
-              name: 'Hobbies',
-              post: 'Singing and Making music',
-              description: 'I love to sing and make music',
-              avatarImage: 'assets/images/roque.jpeg',
-              ),
+        ),
+        ProfileWidget(
+          name: 'Talent',
+          post: 'Sleeping while eyes are open',
+          description: 'I can sleep forever',
+          avatarImage: 'assets/images/roque.jpeg',
+        ),
+        ProfileWidget(
+          name: 'Hobbies',
+          post: 'Singing and Making music',
+          description: 'I love to sing and make music',
+          avatarImage: 'assets/images/roque.jpeg',
+        ),
       ],
     );
   }
@@ -245,31 +243,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
       mainAxisSpacing: 10,
       crossAxisCount: 2,
       children: <Widget>[
-        Image.network(
-          'https://picsum.photos/seed/photo1/200/300',
+        Image.asset(
+          'assets/images/josa.jpeg',
           fit: BoxFit.cover,
         ),
         Container(
           padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/seed/photo2/200/300',
+          child: Image.asset(
+            'assets/images/peace.jpg',
             fit: BoxFit.cover,
           ),
         ),
         Container(
           padding: const EdgeInsets.all(8),
-          color: Colors.teal[200],
-          child: Image.network(
-            'https://picsum.photos/seed/photo3/200/300',
+          child: Image.asset(
+            'assets/images/penj.jpeg',
             fit: BoxFit.cover,
           ),
         ),
         Container(
           padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://picsum.photos/seed/photo4/200/300',
+          child: Image.asset(
+            'assets/images/thinking.jpg',
             fit: BoxFit.cover,
           ),
         ),
@@ -277,4 +272,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
-
