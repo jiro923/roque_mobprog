@@ -174,7 +174,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-
   Widget _posts() {
     return ListView(
       padding: EdgeInsets.zero,
