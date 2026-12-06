@@ -26,7 +26,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           profileImage: 'assets/images/fukiko.jpg',
           postImage: 'assets/images/post.jpg',
-        ),
+        ), 
         NewsfeedCard(
           userName: 'Tokyo Athena',
           postContent: 'I feel so kawaii today !',

@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:surname_mobprog/constants.dart';
+import 'package:surname_mobprog/widgets/custom_text.dart';
+
+class DetailScreen extends StatefulWidget {
+  const DetailScreen({
+    super.key,
+    required this.userName,
+    required this.postContent,
+    required this.date,
+    required this.numOfLikes,
+    required this.imageUrl,
+    required this.profileImageUrl,
+  });
+
+  final String userName;
+  final String postContent;
+  final String date;
+  final int numOfLikes;
+  final String imageUrl;
+  final String profileImageUrl;
+
+  @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late int currentLikes;
+
+  @override
+  void initState() {
+    super.initState();
+    currentLikes = widget.numOfLikes;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(centerTitle: true, title: Text(widget.userName)),
+      body: Container(
+        color: Colors.white,
+        height: ScreenUtil().screenHeight,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              (widget.imageUrl.isEmpty)
+                  ? SizedBox(height: ScreenUtil().setHeight(0))
+                  : (widget.imageUrl.startsWith('http')
+                      ? Image.network(widget.imageUrl)
+                      : Image.asset(widget.imageUrl)),
+              SizedBox(height: ScreenUtil().setHeight(20)),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ScreenUtil().setWidth(20),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    (widget.profileImageUrl.isEmpty)
+                        ? const Icon(Icons.person)
+                        : CircleAvatar(
+                            radius: ScreenUtil().setWidth(20),
+                            backgroundImage:
+                                widget.profileImageUrl.startsWith('http')
+                                    ? NetworkImage(widget.profileImageUrl)
+                                        as ImageProvider
+                                    : AssetImage(widget.profileImageUrl),
+                          ),
+                    SizedBox(width: ScreenUtil().setWidth(10)),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: widget.userName,
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            CustomText(
+                              text: widget.date.isNotEmpty
+                                  ? widget.date
+                                  : widget.userName,
+                              fontSize: ScreenUtil().setSp(15),
+                              color: Colors.grey,
+                            ),
+                            SizedBox(width: ScreenUtil().setWidth(3)),
+                            Icon(
+                              Icons.public,
+                              color: Colors.grey,
+                              size: ScreenUtil().setSp(18),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
+                    const Icon(Icons.more_horiz, color: Colors.grey),
+                  ],
+                ),
+              ),
+              SizedBox(height: ScreenUtil().setHeight(15)),
+              const Divider(),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ScreenUtil().setWidth(20),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    TextButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          currentLikes++;
+                        });
+                      },
+                      icon: Icon(
+                        Icons.thumb_up_alt_outlined,
+                        color: fbDarkPrimary,
+                        size: ScreenUtil().setSp(20),
+                      ),
+                      label: CustomText(
+                        text: (currentLikes == 0)
+                            ? 'Like'
+                            : currentLikes.toString(),
+                        fontSize: ScreenUtil().setSp(12),
+                        color: fbDarkPrimary,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () {},
+                      icon: Icon(
+                        Icons.comment,
+                        color: fbDarkPrimary,
+                        size: ScreenUtil().setSp(12),
+                      ),
+                      label: CustomText(
+                        text: 'Comment',
+                        fontSize: ScreenUtil().setSp(12),
+                        color: fbDarkPrimary,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () {},
+                      icon: Icon(
+                        Icons.share,
+                        color: fbDarkPrimary,
+                        size: ScreenUtil().setSp(12),
+                      ),
+                      label: CustomText(
+                        text: 'Share',
+                        fontSize: ScreenUtil().setSp(12),
+                        color: fbDarkPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
