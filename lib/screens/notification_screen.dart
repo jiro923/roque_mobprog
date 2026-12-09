@@ -39,7 +39,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             ),
             const Divider(),
             NotificationWidget(
-              name: 'Tina Moran',
+              name: 'Dina Moran',
               post: 'New Post',
               description: 'Mas mataray ko na anak',
               avatarImage: 'assets/images/tina.jpg',
