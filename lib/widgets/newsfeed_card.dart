@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:surname_mobprog/screens/detail_screen.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 import '../constants.dart';
 
@@ -37,6 +38,22 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
     _likeCount = widget.numOfLikes ?? 0;
   }
 
+  void _openPostDetail() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: _likeCount,
+          imageUrl: widget.postImage ?? 'assets/images/kluwi.jpg',
+          profileImageUrl: widget.profileImage ?? 'assets/images/roque.jpeg',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
@@ -51,63 +68,71 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                widget.profileImage != null
-                    ? CircleAvatar(
-                        radius: ScreenUtil().setSp(18),
-                        backgroundImage: AssetImage(widget.profileImage!),
-                      )
-                    : const Icon(Icons.person),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: widget.userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: widget.date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
+            InkWell(
+              onTap: _openPostDetail,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      widget.profileImage != null
+                          ? CircleAvatar(
+                              radius: ScreenUtil().setSp(18),
+                              backgroundImage: AssetImage(widget.profileImage!),
+                            )
+                          : const Icon(Icons.person),
+                      SizedBox(width: screenUtilWidth),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: widget.userName,
+                            fontSize: screenUtilFontUserNameSize,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              CustomText(
+                                text: widget.date,
+                                fontSize: ScreenUtil().setSp(12),
+                                color: Colors.grey,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(3)),
+                              Icon(
+                                Icons.public,
+                                color: Colors.grey,
+                                size: screenUtilIconSize,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      const Icon(Icons.more_horiz),
+                    ],
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  CustomText(
+                    text: widget.postContent,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  if (widget.postImage != null)
+                    Image.asset(
+                      widget.postImage!,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                  else if (widget.hasImage == true)
+                    const Image(image: AssetImage('assets/images/kluwi.jpg')),
+                ],
+              ),
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomText(
-              text: widget.postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            if (widget.postImage != null)
-              Image.asset(
-                widget.postImage!,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              )
-            else if (widget.hasImage == true)
-              const Image(image: AssetImage('assets/images/kluwi.jpg')),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -132,7 +157,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                   ),
                 ),
                 TextButton.icon(
-                  onPressed: () {},
+                  onPressed: _openPostDetail,
                   icon: Image.asset(
                     'assets/icons/comment.png',
                     width: ScreenUtil().setSp(16),
@@ -187,36 +212,42 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                     : const Icon(Icons.person),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
-                  child: Container(
-                    padding: EdgeInsets.fromLTRB(
-                      ScreenUtil().setWidth(10),
-                      0,
-                      0,
-                      0,
-                    ),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(25),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(10)),
+                  child: GestureDetector(
+                    onTap: _openPostDetail,
+                    child: Container(
+                      padding: EdgeInsets.fromLTRB(
+                        ScreenUtil().setWidth(10),
+                        0,
+                        0,
+                        0,
                       ),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
+                      alignment: Alignment.centerLeft,
+                      height: ScreenUtil().setHeight(25),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(ScreenUtil().setSp(10)),
+                        ),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: ScreenUtil().setSp(11),
+                        color: Colors.grey,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+            GestureDetector(
+              onTap: _openPostDetail,
+              child: CustomText(
+                text: 'View all comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
             ),
           ],
         ),

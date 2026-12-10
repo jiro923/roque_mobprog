@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:surname_mobprog/widgets/newsfeed_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
